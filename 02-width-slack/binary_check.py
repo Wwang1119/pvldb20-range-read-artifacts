@@ -1,4 +1,4 @@
-"""Optional larger check of Section 8.2, including the d=6 binary grid."""
+"""Root-suite check of Section 8.2, including the d=6 binary grid."""
 from collections import Counter
 from itertools import combinations, permutations, product
 

@@ -18,8 +18,9 @@ python3 -B counting_interpolation_check.py
 permutations of 0 through d−1, distinct projected labels (possibly empty)
 and an allowance of 0 or 1. The Boolean result covers **all** common
 feasible byte limits and **all** positive integer widths, unchanged by
-permutation. The empty projection needs zero reads. Malformed permutations,
-projections or allowances raise ValueError. The compatibility functions
+permutation. The empty projection needs zero reads. For random-access input sequences,
+invalid labels, repeated labels and invalid allowances raise ValueError.
+Non-sequences such as None can raise TypeError. The compatibility functions
 `all_width_zero_loss_test` and `all_width_one_slack_test` in
 `slack_verifiers.py` accept ordinary hashable labels.
 
