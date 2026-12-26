@@ -30,8 +30,11 @@ def solve_linear(matrix, rhs):
 
 
 if __name__ == "__main__":
-    for d in read_json("count2"):
+    examples = read_json("count2")
+    assert [d["N"] for d in examples] == [2, 6, 8]
+    for d in examples:
         n = d["N"]
+        assert len(d["answers"]) == 2*n and d["first_p"] == n
         mat, rhs = [], []
         for p, bad in enumerate(d["answers"], n):
             mat.append([comb(p, i) * 3 ** (p - i) for i in range(n)] + [comb(p, i) for i in range(n)])
@@ -40,16 +43,18 @@ if __name__ == "__main__":
         coeff = [a - b for a, b in zip(tails, tails[1:])]
         pm = sum(c * Q(-1, 3) ** i for i, c in enumerate(coeff)) / Q(-4, 9) ** (n // 2)
         assert coeff == d["coefficients"] and pm == d["direct_matchings"]
-        print(f"[02-width-slack] Corollary 7.2 degree-2 graph={d['graph']}: {len(mat)} queries -> perfect_matchings={pm}")
+        print(f"[02-width-slack] Theorem 7.1 degree-2 graph={d['graph']}: {len(mat)} queries -> perfect_matchings={pm}")
 
     d = read_json("count2-promise")
     for r in d["physical"].values():
         assert r["three"] + r["other"] - r["overlap"] == r["loss"]
     overlap = lambda k: d["physical"][k]["overlap"]
     assert 25 * overlap("2") - overlap("line_plus_path") == 10
+    assert [row["vertices"] for row in d["interpolation"]] == [6, 8]
     for case in d["interpolation"]:
         n, e = case["vertices"], case["edges"]
         mat, rhs = [], []
+        assert len(case["values"]) == n//2 + 1
         prev, cur = 0, 1
         for r, row in enumerate(case["values"], 1):
             prev, cur = cur, 5 * cur - prev

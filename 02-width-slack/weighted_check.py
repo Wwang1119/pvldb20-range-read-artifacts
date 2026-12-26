@@ -1,10 +1,11 @@
 """Independently reconstruct and solve all weighted threshold maxima. Stdlib only."""
 from collections import Counter
-from itertools import combinations
 import json
 from pathlib import Path
 from random import Random
-import sys
+
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled")
 
 
 def inputs(rng, m, cycle):
@@ -101,10 +102,10 @@ def validate_weighted(data):
             totals['corners'] += 1 << m
         for key, val in item['stats'].items():
             totals[key] = max(totals[key], val) if key.startswith('max_') else totals[key]+val
-    assert totals['instances'] == 30
+    assert (totals['instances'], totals['thresholds'], totals['retained']) == (30, 578, 466)
+    assert (totals['positive'], totals['max_risk'], totals['corners']) == (28, 19, 6528)
     return totals
 
 
 if __name__=="__main__":
-    assert __debug__
-    print(dict(validate_weighted(json.loads(Path("weighted.json").read_text()))))
+    print(dict(validate_weighted(json.loads(Path(__file__).with_name("weighted.json").read_text()))))
